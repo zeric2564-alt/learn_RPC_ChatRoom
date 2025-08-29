@@ -27,7 +27,7 @@ public class RpcRequestMessageHandler extends SimpleChannelInboundHandler<RpcMes
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            rpcMessageTypeResponse.setExceptionValue(e);
+            rpcMessageTypeResponse.setExceptionValue(new Exception("远程调用出错"+e.getMessage()));
         }
         ctx.writeAndFlush(rpcMessageTypeResponse);
     }
